@@ -1,44 +1,36 @@
 # SMANGGAR EXAM
 
-Aplikasi ujian Android berbasis Python + Kivy untuk SMAN Pesanggaran.
+Portal ujian digital untuk SMAN Pesanggaran.
 
-## Versi 0.2.0 — WebView prototype
+## Web Edition (versi utama yang sedang disiapkan)
 
-- Halaman beranda Kivy yang diperbarui.
-- Tautan Google Forms bawaan dapat diedit.
-- Pada Android, formulir ditampilkan melalui Android WebView di dalam aplikasi.
-- Tombol KEMBALI pada header WebView menavigasi riwayat halaman atau kembali ke beranda.
-- Pada desktop, tautan dibuka di browser default sebagai fallback.
+Website statis berbasis HTML, CSS, dan JavaScript. Siswa dapat membuka portal melalui browser HP Android atau komputer tanpa memasang APK.
 
-## Status keamanan
+### Berkas website
+- `index.html` — halaman portal dan area formulir ujian.
+- `style.css` — tampilan responsif.
+- `app.js` — interaksi halaman.
 
-**Belum menjadi secure exam browser.** WebView di dalam aplikasi tidak dengan sendirinya mencegah siswa berpindah aplikasi, mengambil screenshot, membuka panel notifikasi, atau menggunakan perangkat lain.
+### Formulir
+Website menampilkan Google Forms melalui iframe dan menyediakan tautan alternatif **Buka di browser**. Tautan formulir siswa yang digunakan adalah:
+https://docs.google.com/forms/d/e/1FAIpQLSf9mvrGw213Pkg-s2D3PPduKRf1zumYA9Bjta7A9OIsIIDwJg/viewform
 
-Mode kiosk Android / Lock Task memerlukan konfigurasi dan provisioning perangkat yang sesuai. Fitur tersebut belum diaktifkan. Jangan gunakan aplikasi ini sebagai satu-satunya pengamanan ujian resmi sebelum pengujian perangkat dan pengelolaan Android selesai.
+Google Forms dan spreadsheet rekap nilai tetap dikelola terpisah. Website ini tidak menyimpan identitas, jawaban, atau nilai siswa.
 
-## Tautan formulir bawaan
+### Penerbitan melalui GitHub Pages
+Workflow `.github/workflows/deploy-pages.yml` menerbitkan isi repositori ke GitHub Pages.
 
-Didefinisikan pada konstanta `DEFAULT_EXAM_URL` di `main.py`. Guru dapat mengubahnya sebelum build.
+Jika Pages belum pernah diaktifkan:
+1. Buka **Settings → Pages** pada repositori.
+2. Pada **Build and deployment → Source**, pilih **GitHub Actions**.
+3. Buka tab **Actions** dan periksa workflow **Deploy SMANGGAR EXAM Website**.
+4. Setelah deployment berhasil, alamat website akan tampil pada bagian **Settings → Pages** dan ringkasan workflow.
 
-## Menjalankan di komputer
+## Catatan keamanan
+Website ini adalah portal akses ujian, **bukan secure exam browser**. Website biasa tidak dapat menjamin pemblokiran screenshot, perpindahan aplikasi, panel notifikasi, atau penggunaan perangkat lain. Pengawasan guru dan tata tertib ujian tetap diperlukan.
 
-```bash
-python -m pip install kivy
-python main.py
-```
-
-## Build APK
-
-GitHub Actions menjalankan Buildozer. Buka tab Actions, pilih workflow **Build Android APK**, lalu unduh artifact `smanggar-exam-debug-apk` setelah run berhasil.
-
-## Roadmap
-
-1. Uji WebView pada perangkat Android dan pastikan Google Forms dapat dikirim.
-2. Uji kompatibilitas timer dan respons ke Google Sheets.
-3. Rancang Android Lock Task / kiosk dengan metode provisioning yang sesuai.
-4. Uji keamanan, navigasi, aksesibilitas, dan berbagai versi Android.
-5. Siapkan rilis bertanda tangan untuk distribusi setelah pengujian.
+## APK prototype (arsip)
+Repositori ini juga menyimpan prototipe Android berbasis Python + Kivy pada `main.py` dan `buildozer.spec`. APK tersebut bukan jalur utama untuk siswa pada Web Edition.
 
 ## Privasi
-
-Repositori ini Public. Jangan menyimpan password, token, kredensial guru, atau data pribadi siswa di dalam kode atau commit.
+Jangan menyimpan password, token, kredensial guru, atau data pribadi siswa di dalam kode atau commit.
