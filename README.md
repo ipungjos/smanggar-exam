@@ -1,16 +1,24 @@
 # SMANGGAR EXAM
 
-Prototipe aplikasi Android pendamping ujian untuk SMAN Pesanggaran.
+Aplikasi ujian Android berbasis Python + Kivy untuk SMAN Pesanggaran.
 
-## Status saat ini
+## Versi 0.2.0 — WebView prototype
 
-Versi 0.1.0 adalah **prototipe launcher**. Aplikasi menampilkan tautan Google Forms dan membukanya melalui aplikasi browser Android. Ini belum merupakan secure exam browser dan **belum mengunci perangkat**.
+- Halaman beranda Kivy yang diperbarui.
+- Tautan Google Forms bawaan dapat diedit.
+- Pada Android, formulir ditampilkan melalui Android WebView di dalam aplikasi.
+- Tombol KEMBALI pada header WebView menavigasi riwayat halaman atau kembali ke beranda.
+- Pada desktop, tautan dibuka di browser default sebagai fallback.
 
-Jangan gunakan untuk ujian resmi sebelum fitur kiosk/lock-task diuji pada perangkat sekolah dan dibangun sebagai aplikasi Android yang dikelola dengan kebijakan perangkat yang sesuai.
+## Status keamanan
 
-## Konfigurasi
+**Belum menjadi secure exam browser.** WebView di dalam aplikasi tidak dengan sendirinya mencegah siswa berpindah aplikasi, mengambil screenshot, membuka panel notifikasi, atau menggunakan perangkat lain.
 
-Tautan awal dapat diganti pada konstanta `DEFAULT_EXAM_URL` di `main.py`.
+Mode kiosk Android / Lock Task memerlukan konfigurasi dan provisioning perangkat yang sesuai. Fitur tersebut belum diaktifkan. Jangan gunakan aplikasi ini sebagai satu-satunya pengamanan ujian resmi sebelum pengujian perangkat dan pengelolaan Android selesai.
+
+## Tautan formulir bawaan
+
+Didefinisikan pada konstanta `DEFAULT_EXAM_URL` di `main.py`. Guru dapat mengubahnya sebelum build.
 
 ## Menjalankan di komputer
 
@@ -21,16 +29,16 @@ python main.py
 
 ## Build APK
 
-Build otomatis disiapkan melalui GitHub Actions. Jalankan workflow **Build Android APK** dari tab Actions. APK hanya artefak uji, bukan bukti bahwa penguncian perangkat sudah aktif.
+GitHub Actions menjalankan Buildozer. Buka tab Actions, pilih workflow **Build Android APK**, lalu unduh artifact `smanggar-exam-debug-apk` setelah run berhasil.
 
-## Rencana pengembangan
+## Roadmap
 
-1. Implementasi WebView di dalam aplikasi.
-2. Rancangan mode kiosk Android / Lock Task dan persyaratan provisioning perangkat.
-3. Uji kompatibilitas Google Forms dan add-on timer.
-4. Uji alur pengiriman respons sampai masuk ke Google Sheets.
-5. Uji keamanan pada berbagai merek dan versi Android.
+1. Uji WebView pada perangkat Android dan pastikan Google Forms dapat dikirim.
+2. Uji kompatibilitas timer dan respons ke Google Sheets.
+3. Rancang Android Lock Task / kiosk dengan metode provisioning yang sesuai.
+4. Uji keamanan, navigasi, aksesibilitas, dan berbagai versi Android.
+5. Siapkan rilis bertanda tangan untuk distribusi setelah pengujian.
 
-## Privasi dan keamanan
+## Privasi
 
-Jangan menaruh token, password guru, kredensial Google, atau data siswa di repositori publik. Repositori ini bersifat Public.
+Repositori ini Public. Jangan menyimpan password, token, kredensial guru, atau data pribadi siswa di dalam kode atau commit.
