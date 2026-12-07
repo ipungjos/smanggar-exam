@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="Portal ujian digital SMAN Pesanggaran">
+  <title>SMANGGAR EXAM — SMAN Pesanggaran</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="SMANGGAR EXAM beranda">
+      <span class="brand-mark">S</span>
+      <span><strong>SMANGGAR EXAM</strong><small>SMAN PESANGGARAN</small></span>
+    </a>
+    <span class="secure-label"><span class="pulse"></span> PORTAL UJIAN</span>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow">UJIAN DIGITAL SEKOLAH</p>
+        <h1>Fokus, teliti,<br><span>dan kerjakan</span><br>dengan jujur.</h1>
+        <p class="intro">Selamat datang di portal ujian digital SMAN Pesanggaran. Pastikan koneksi internet stabil dan data diri diisi dengan benar sebelum memulai.</p>
+        <button class="primary-button" id="start-button" type="button">MULAI UJIAN <span aria-hidden="true">→</span></button>
+        <p class="hint">Tidak perlu memasang aplikasi. Ujian dibuka langsung melalui browser.</p>
+      </div>
+      <aside class="info-panel">
+        <div class="panel-icon">✦</div>
+        <p class="panel-kicker">PANDUAN PESERTA</p>
+        <h2>Sebelum memulai</h2>
+        <ol>
+          <li>Gunakan koneksi internet yang stabil.</li>
+          <li>Siapkan nama lengkap, kelas, dan nomor absen.</li>
+          <li>Kerjakan secara mandiri dan jujur.</li>
+          <li>Periksa kembali jawaban sebelum dikirim.</li>
+        </ol>
+        <div class="panel-note">Jika halaman ujian tidak tampil, gunakan tombol “Buka di browser” di bagian ujian.</div>
+      </aside>
+    </section>
+
+    <section class="exam-section" id="exam-section" hidden>
+      <div class="exam-heading">
+        <div><p class="eyebrow">LEMBAR UJIAN</p><h2>Ruang Ujian</h2></div>
+        <a class="text-link" id="external-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf9mvrGw213Pkg-s2D3PPduKRf1zumYA9Bjta7A9OIsIIDwJg/viewform" target="_blank" rel="noopener">Buka di browser ↗</a>
+      </div>
+      <div class="exam-frame-wrap">
+        <iframe
+          id="exam-frame"
+          title="Formulir ujian SMAN Pesanggaran"
+          src="https://docs.google.com/forms/d/e/1FAIpQLSf9mvrGw213Pkg-s2D3PPduKRf1zumYA9Bjta7A9OIsIIDwJg/viewform?embedded=true"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="fullscreen">
+        </iframe>
+      </div>
+      <p class="frame-help">Apabila formulir tidak muncul atau sulit digunakan di dalam halaman ini, pilih “Buka di browser”.</p>
+    </section>
+
+    <section class="reminder">
+      <span class="reminder-icon">ⓘ</span>
+      <p><strong>Pengingat:</strong> Portal ini memudahkan akses ujian, tetapi bukan aplikasi pengunci perangkat. Ikuti tata tertib ujian dan arahan pengawas.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> SMAN Pesanggaran</span><span>SMANGGAR EXAM · Web Edition</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
