@@ -7,7 +7,7 @@ from kivy.uix.textinput import TextInput
 from kivy.uix.button import Button
 from kivy.utils import platform
 
-DEFAULT_EXAM_URL = "https://forms.gle/1FcHiTWvm4vFgAEm8"
+DEFAULT_EXAM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf9mvrGw213Pkg-s2D3PPduKRf1zumYA9Bjta7A9OIsIIDwJg/viewform"
 
 class ExamHome(BoxLayout):
     def __init__(self, **kwargs):
