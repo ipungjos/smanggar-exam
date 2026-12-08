@@ -34,17 +34,40 @@ confirmStart.addEventListener("click", () => {
   examSection.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
-// Count times the browser page becomes hidden while the exam is open.
-// This is a reminder only; it cannot identify which app was opened or lock the phone.
+// Count departures while the exam page is open.
+// First and second departures show warnings. The third locks the exam portal.
+// A normal website cannot force-close the Android browser or other apps.
 let awayCount = 0;
+let examLocked = false;
+
 document.addEventListener("visibilitychange", () => {
-  if (!examSection.hidden && document.visibilityState === "visible" && awayCount > 0) {
-    warningBanner.hidden = false;
-    warningMessage.textContent =
-      "Halaman ujian sempat ditinggalkan " + awayCount +
-      " kali. Tetap kerjakan secara mandiri dan ikuti arahan pengawas.";
-  } else if (!examSection.hidden && document.visibilityState === "hidden") {
+  if (examSection.hidden || examLocked) return;
+
+  if (document.visibilityState === "hidden") {
     awayCount += 1;
+    return;
+  }
+
+  if (document.visibilityState === "visible" && awayCount > 0) {
+    warningBanner.hidden = false;
+
+    if (awayCount >= 3) {
+      examLocked = true;
+      warningBanner.innerHTML =
+        "<strong>Akses ujian dikunci</strong>" +
+        "<span>Anda telah meninggalkan halaman ujian sebanyak 3 kali. " +
+        "Lembar ujian pada portal ini ditutup. Segera hubungi pengawas untuk pemeriksaan. " +
+        "Jangan mencoba mengirim ulang jawaban.</span>";
+      examFrame.hidden = true;
+      startButton.disabled = true;
+      startButton.textContent = "AKSES UJIAN DIKUNCI";
+      warningBanner.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    warningMessage.textContent =
+      "Peringatan " + awayCount + " dari 2. Anda telah meninggalkan halaman ujian. " +
+      "Jangan berpindah aplikasi lagi. Pelanggaran ketiga akan mengunci akses ujian pada portal ini.";
   }
 });
 
