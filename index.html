@@ -34,9 +34,10 @@
           <li>Gunakan koneksi internet yang stabil.</li>
           <li>Siapkan nama lengkap, kelas, dan nomor absen.</li>
           <li>Kerjakan secara mandiri dan jujur.</li>
-          <li>Periksa kembali jawaban sebelum dikirim.</li>
+          <li>Jangan membuka aplikasi, pesan, atau bantuan lain selama ujian.</li>
+          <li>Setelah menekan Kirim, tunggu konfirmasi jawaban direkam.</li>
         </ol>
-        <div class="panel-note">Jika halaman ujian tidak tampil, gunakan tombol “Buka di browser” di bagian ujian.</div>
+        <div class="panel-note">Jika formulir tidak tampil atau sulit digunakan, pilih “Buka di browser”.</div>
       </aside>
     </section>
 
@@ -44,6 +45,10 @@
       <div class="exam-heading">
         <div><p class="eyebrow">LEMBAR UJIAN</p><h2>Ruang Ujian</h2></div>
         <a class="text-link" id="external-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf9mvrGw213Pkg-s2D3PPduKRf1zumYA9Bjta7A9OIsIIDwJg/viewform" target="_blank" rel="noopener">Buka di browser ↗</a>
+      </div>
+      <div class="warning-banner" id="warning-banner" role="status" aria-live="polite" hidden>
+        <strong>Pengingat integritas ujian</strong>
+        <span id="warning-message">Anda kembali ke halaman ujian. Tetap kerjakan secara mandiri.</span>
       </div>
       <div class="exam-frame-wrap">
         <iframe
@@ -55,17 +60,39 @@
           allow="fullscreen">
         </iframe>
       </div>
-      <p class="frame-help">Apabila formulir tidak muncul atau sulit digunakan di dalam halaman ini, pilih “Buka di browser”.</p>
+      <p class="frame-help">Setelah menekan Kirim, pastikan Google Forms menampilkan pesan “Jawaban Anda telah direkam”, lalu beri tahu pengawas. Portal ini tidak dapat mengunci aplikasi lain atau membaca aktivitas di dalam formulir Google.</p>
     </section>
 
     <section class="reminder">
       <span class="reminder-icon">ⓘ</span>
-      <p><strong>Pengingat:</strong> Portal ini memudahkan akses ujian, tetapi bukan aplikasi pengunci perangkat. Ikuti tata tertib ujian dan arahan pengawas.</p>
+      <p><strong>Pengingat:</strong> Portal ini membantu mengatur akses dan memberi peringatan jika halaman ditinggalkan. Portal bukan aplikasi pengunci perangkat; pengawasan guru dan tata tertib tetap diperlukan.</p>
     </section>
   </main>
 
+  <div class="consent-overlay" id="consent-overlay" hidden>
+    <section class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+      <p class="eyebrow">KONFIRMASI PESERTA</p>
+      <h2 id="consent-title">Tata tertib ujian</h2>
+      <p class="consent-intro">Sebelum membuka lembar ujian, baca dan setujui ketentuan berikut.</p>
+      <ul>
+        <li>Mengerjakan soal secara mandiri tanpa bantuan orang lain, aplikasi pesan, mesin pencari, atau AI.</li>
+        <li>Tidak menyalin, membagikan, memotret, atau merekam soal dan jawaban.</li>
+        <li>Tidak meninggalkan halaman ujian atau membuka aplikasi lain selama ujian berlangsung.</li>
+        <li>Memeriksa jawaban dan menekan Kirim sendiri, kemudian menunggu konfirmasi dari Google Forms.</li>
+      </ul>
+      <label class="consent-check">
+        <input id="consent-checkbox" type="checkbox">
+        <span>Saya telah membaca, memahami, dan bersedia menaati tata tertib ujian.</span>
+      </label>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="cancel-start" type="button">Kembali</button>
+        <button class="primary-button" id="confirm-start" type="button" disabled>SETUJU & MULAI</button>
+      </div>
+      <p class="consent-footnote">Catatan: persetujuan ini merupakan pengingat tata tertib, bukan penguncian teknis perangkat.</p>
+    </section>
+  </div>
+
   <footer><span>© <span id="year"></span> SMAN Pesanggaran</span><span>SMANGGAR EXAM · Web Edition</span></footer>
   <script src="app.js"></script>
-  <!-- GitHub Pages deployment check: 2026-12-08 -->
 </body>
 </html>
