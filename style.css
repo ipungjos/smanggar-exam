@@ -20,7 +20,8 @@ h1{font-size:clamp(42px,6vw,68px);line-height:1.09;letter-spacing:-.055em;margin
 h1 span{color:var(--mint)}
 .intro{max-width:510px;color:var(--muted);line-height:1.8;font-size:15px}
 .primary-button{margin-top:22px;border:0;border-radius:9px;background:var(--mint);color:#06201e;padding:17px 23px;font-size:12px;font-weight:800;letter-spacing:.08em;cursor:pointer;transition:transform .2s,filter .2s}
-.primary-button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.primary-button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.06)}
+.primary-button:disabled{opacity:.42;cursor:not-allowed}
 .primary-button span{font-size:18px;margin-left:22px}
 .hint{font-size:11px;color:#8093a7;margin-top:14px}
 .info-panel{background:linear-gradient(145deg,rgba(21,48,69,.96),rgba(13,31,49,.96));border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 24px 70px rgba(0,0,0,.18)}
@@ -39,9 +40,23 @@ h1 span{color:var(--mint)}
 .exam-frame-wrap{background:#fff;border-radius:12px;overflow:hidden;min-height:75vh;box-shadow:0 20px 60px rgba(0,0,0,.25)}
 #exam-frame{display:block;width:100%;height:78vh;min-height:650px;border:0;background:white}
 .frame-help{font-size:11px;color:var(--muted);line-height:1.7}
+.warning-banner{display:flex;flex-direction:column;gap:5px;margin:0 0 14px;padding:13px 16px;border:1px solid rgba(255,190,92,.4);border-radius:10px;background:rgba(140,87,22,.18);color:#ffe0b0;font-size:12px;line-height:1.55}
+.warning-banner strong{color:#fff0d5}
 .reminder{display:flex;gap:13px;align-items:flex-start;border:1px solid rgba(97,224,193,.18);background:rgba(97,224,193,.055);border-radius:12px;padding:15px 18px;margin:0 0 55px;color:#b7c8d6;font-size:11px;line-height:1.7}
 .reminder p{margin:0}.reminder strong{color:#e5f5f2}.reminder-icon{color:var(--mint);font-size:17px}
+.consent-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(2,8,15,.82);backdrop-filter:blur(8px)}
+.consent-dialog{width:min(560px,100%);max-height:min(90vh,760px);overflow:auto;padding:28px;border:1px solid var(--line);border-radius:18px;background:#102238;box-shadow:0 24px 90px rgba(0,0,0,.45)}
+.consent-dialog h2{font-size:27px;margin:8px 0}
+.consent-intro,.consent-footnote{color:var(--muted);font-size:12px;line-height:1.7}
+.consent-dialog ul{padding-left:20px;color:#d5e0e9;font-size:13px;line-height:1.75}
+.consent-dialog li{padding-left:4px;margin:8px 0}
+.consent-check{display:flex;align-items:flex-start;gap:11px;margin-top:20px;padding:14px;border:1px solid rgba(97,224,193,.28);border-radius:10px;color:#effaf7;font-size:12px;line-height:1.6}
+.consent-check input{width:18px;height:18px;flex:0 0 auto;accent-color:#61e0c1}
+.dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dialog-actions .primary-button{margin-top:0}
+.secondary-button{border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);padding:14px 18px;font-size:12px;font-weight:700;cursor:pointer}
+.consent-footnote{margin:16px 0 0;font-size:10px}
 footer{border-top:1px solid var(--line);padding:22px 0 28px;display:flex;justify-content:space-between;color:#75899e;font-size:10px;letter-spacing:.04em}
 [hidden]{display:none!important}
-@media(max-width:760px){.topbar,main,footer{width:min(100% - 32px,560px)}.topbar{height:72px}.hero{grid-template-columns:1fr;gap:35px;padding:54px 0 48px}h1{font-size:49px}.info-panel{padding:24px}.exam-heading h2{font-size:24px}#exam-frame{height:78vh;min-height:620px}.reminder{margin-bottom:38px}footer{gap:12px;flex-wrap:wrap;font-size:9px}}
+@media(max-width:760px){.topbar,main,footer{width:min(100% - 32px,560px)}.topbar{height:72px}.hero{grid-template-columns:1fr;gap:35px;padding:54px 0 48px}h1{font-size:49px}.info-panel{padding:24px}.exam-heading h2{font-size:24px}#exam-frame{height:78vh;min-height:620px}.reminder{margin-bottom:38px}footer{gap:12px;flex-wrap:wrap;font-size:9px}.consent-dialog{padding:22px}.dialog-actions{flex-direction:column-reverse}.dialog-actions button{width:100%}}
 @media(max-width:380px){h1{font-size:42px}.secure-label{font-size:8px}.brand strong{font-size:11px}}
